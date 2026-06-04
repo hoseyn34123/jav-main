@@ -1,0 +1,14 @@
+
+<x-admin-input count="255" title="عنوان" name="title" value="{{ @$data ? $data->getTextByLanguage('title',$lang->id) : '' }}" />
+<x-admin-input count="255" :is-static-field="true" title="لینک صفحه" name="url" class="url_box {{ @$data->is_static ? 'disable' : null }}" value="{{ @$data->url }}" />
+
+<x-admin-input count="60" title="عنوان سئو" name="title_seo" value="{{ @$data ? $data->getTextByLanguage('title_seo',$lang->id) : '' }}" />
+<x-admin-input count="160" title="توضیحات سئو" name="description_seo" type="textarea"
+    value="{{ @$data ? $data->getTextByLanguage('description_seo',$lang->id) : '' }}" />
+
+<div class="col-12 p-2">
+    <x-admin-input :grid="false" title="توضیحات" name="description" type="ckeditor"
+        value="{{ @$data ? $data->getTextByLanguage('description',$lang->id) : '' }}" />
+</div>
+
+
